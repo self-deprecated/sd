@@ -19,6 +19,9 @@ jobs:
         os: [blacksmith-6vcpu-macos-26, blacksmith-4vcpu-ubuntu-2404]
     runs-on: ${{ matrix.os }}
     steps:
+      # On Blacksmith's Linux image Homebrew belongs to another user, and setup-homebrew retries for minutes on that.
+      - if: runner.os == 'Linux'
+        run: sudo chown -R "$(id -u):$(id -g)" /home/linuxbrew
       - uses: Homebrew/actions/setup-homebrew@main
       - run: brew install self-deprecated/tap/sd
       - run: sd --version
